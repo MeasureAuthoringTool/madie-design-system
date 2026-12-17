@@ -41,6 +41,26 @@ const iconStyle = {
   display: "block",
 };
 
+const isNonBreakingSpaceOnly = (text) =>
+  /^[\s\u00a0]*\u00a0[\s\u00a0]*$/.test(text);
+
+const normalizePastedHtml = (html) => {
+  const container = document.createElement("div");
+  container.innerHTML = html;
+  container.querySelectorAll("p").forEach((paragraph) => {
+    if (isNonBreakingSpaceOnly(paragraph.textContent)) {
+      paragraph.remove();
+    }
+  });
+  return container.innerHTML;
+};
+
+const normalizePastedText = (text) =>
+  text
+    .split(/\r\n|\r|\n/)
+    .filter((line) => !isNonBreakingSpaceOnly(line))
+    .join("\n");
+
 export const MenuBar = ({editor, disabled, id}) => {
   if (!editor) {
     return null;
@@ -486,6 +506,8 @@ const RichTextEditor = ({
         'aria-required': required ? "true" : "false",
         'className': `${error ? "has-error" : ""}`
         },
+        transformPastedHTML: normalizePastedHtml,
+        transformPastedText: normalizePastedText,
       },
       shouldRerenderOnTransaction: false,
       content,
