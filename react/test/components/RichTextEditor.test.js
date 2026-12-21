@@ -139,6 +139,71 @@ describe("RichTextEditor Component", () => {
         });
     });
 
+    it("removes non-breaking-space-only paragraphs on paste", async () => {
+        render(
+            <RichTextEditor
+                id="test-editor"
+                label="Description"
+                content=""
+                onChange={mockOnChange}
+            />
+        );
+
+        const editorContent = screen.getByRole("textbox", {
+            name: "Description",
+        });
+        fireEvent.paste(editorContent, {
+            clipboardData: {
+                getData: (type) => {
+                    if (type === "text/html") {
+                        return "<p>First&nbsp;paragraph</p><p>&nbsp;</p><p>Last paragraph</p>";
+                    }
+                    if (type === "text/plain") {
+                        return "First\u00a0paragraph\n\u00a0\nLast paragraph";
+                    }
+                    return "";
+                },
+            },
+        });
+
+        await waitFor(() => {
+            expect(editorContent.querySelectorAll("p")).toHaveLength(2);
+        });
+        expect(editorContent.querySelector("p").textContent).toBe(
+            "First\u00a0paragraph"
+        );
+    });
+
+    it("removes non-breaking-space-only lines from plain-text paste", async () => {
+        render(
+            <RichTextEditor
+                id="test-editor"
+                label="Description"
+                content=""
+                onChange={mockOnChange}
+            />
+        );
+
+        const editorContent = screen.getByRole("textbox", {
+            name: "Description",
+        });
+        fireEvent.paste(editorContent, {
+            clipboardData: {
+                getData: (type) =>
+                    type === "text/plain"
+                        ? "First\u00a0paragraph\n\u00a0\nLast paragraph"
+                        : "",
+            },
+        });
+
+        await waitFor(() => {
+            expect(editorContent.querySelectorAll("p")).toHaveLength(2);
+        });
+        expect(editorContent.querySelector("p").textContent).toBe(
+            "First\u00a0paragraph"
+        );
+    });
+
     it("calls renders withs style", async () => {
         render(
             <RichTextEditor
