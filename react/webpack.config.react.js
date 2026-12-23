@@ -48,9 +48,11 @@ const _module = {
                     loader: "svgo-loader",
                     options: {
                         plugins: [
-                            { removeTitle: true },
-                            { convertColors: { shorthex: false } },
-                            { convertPathData: false },
+                            "removeTitle",
+                            {
+                                name: "convertColors",
+                                params: { shorthex: false },
+                            },
                         ],
                     },
                 },
