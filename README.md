@@ -1,14 +1,20 @@
 # @madie/madie-design-system
 
-Shared style guide across the QPP program.
-
-This repository houses `@madie/madie-design-system, a shared style guide/library for the QPP program. `@madie/madie-design-system` was built on top of bootstrap.
+This repository houses `@madie/madie-design-system, a shared style guide/library for the MADiE program. `@madie/madie-design-system` was built on top of bootstrap.
 
 The purpose of `madie/madie-design-system` is to provide assets such as CSS, SCSS, JS, images and fonts to design a site with the visual style of `madie`. This allows multiple sites built in separate repositories and with different languages to share a global style without repeating styling code. The qpp-style library is primarily distributed on the node/npm ecosystem.
 
+## React Support
+
+| Version | Targets React | Status |
+| - | - | - |
+| 1.2.x (1.2.x) | 17 | Current Production |
+| 2.x (main) | >= 18 | WIP |
+
+
 ## System Requirements
 
-Node 14.15.4 (LTS)
+Node 24 (LTS)
 
 ## Style Guide Documentation
 
